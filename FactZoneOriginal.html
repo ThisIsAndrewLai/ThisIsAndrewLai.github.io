@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FactZone | Discover Something New</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090d18;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #202a40;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #00e5ff;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: #b8c5dc;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #00e5ff;
+}
+
+.hero {
+    text-align: center;
+    padding: 85px 20px 55px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #00e5ff;
+    text-shadow: 0 0 20px #00e5ff66;
+}
+
+.hero p {
+    color: #9caec9;
+    font-size: 18px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.section-title {
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.fact-card {
+    background: #111a2b;
+    border: 1px solid #263751;
+    border-radius: 14px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.fact-card:hover {
+    transform: translateY(-7px);
+    border-color: #00e5ff;
+    box-shadow: 0 0 20px #00e5ff22;
+}
+
+.emoji {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.fact-card h3 {
+    color: #00e5ff;
+    margin-bottom: 12px;
+}
+
+.fact-card p {
+    color: #b8c5dc;
+    line-height: 1.6;
+}
+
+.random-section {
+    margin: 65px auto;
+    padding: 40px 25px;
+    text-align: center;
+    background: #111a2b;
+    border: 1px solid #263751;
+    border-radius: 18px;
+}
+
+.random-section h2 {
+    margin-bottom: 20px;
+}
+
+#randomFact {
+    color: #b8c5dc;
+    font-size: 18px;
+    line-height: 1.6;
+    min-height: 55px;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #00d9f5;
+    color: #06101b;
+    border: none;
+    padding: 14px 25px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: white;
+    box-shadow: 0 0 20px #00e5ff88;
+    transform: scale(1.04);
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #66758e;
+    border-top: 1px solid #202a40;
+    margin-top: 50px;
+}
+
+@media(max-width:600px) {
+    .hero h1 { font-size: 38px; }
+    nav a { margin-left: 10px; font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FACTZONE.</div>
+    <nav>
+        <a href="#facts">Facts</a>
+        <a href="#random">Random Fact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Discover the <span>Unknown.</span></h1>
+    <p>A universe of fascinating facts is waiting for you.</p>
+</section>
+
+<main class="container" id="facts">
+    <h2 class="section-title">🌎 Amazing Facts</h2>
+
+    <div class="facts">
+
+        <div class="fact-card">
+            <div class="emoji">🐙</div>
+            <h3>Three Hearts</h3>
+            <p>Octopuses have three hearts! Two pump blood to the gills, while one pumps it to the rest of the body.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="emoji">🌌</div>
+            <h3>Space Sounds</h3>
+            <p>Sound cannot travel through the vacuum of space because there is no medium to carry sound waves.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="emoji">🦈</div>
+            <h3>Ancient Sharks</h3>
+            <p>Sharks have existed for more than 400 million years, making them older than trees!</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="emoji">🍯</div>
+            <h3>Forever Honey</h3>
+            <p>Properly sealed honey can remain edible for an incredibly long time because of its natural properties.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="emoji">⚡</div>
+            <h3>Lightning</h3>
+            <p>Lightning can heat the air around it to temperatures hotter than the surface of the Sun.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="emoji">🪐</div>
+            <h3>Saturn Floats?</h3>
+            <p>Saturn's average density is lower than water. In a hypothetical giant bathtub, it would float!</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="emoji">🦋</div>
+            <h3>Taste With Feet</h3>
+            <p>Butterflies have taste receptors on their feet that help them identify suitable plants.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="emoji">🌳</div>
+            <h3>Living Giants</h3>
+            <p>Some giant sequoia trees can live for more than 3,000 years.</p>
+        </div>
+
+    </div>
+
+    <section class="random-section" id="random">
+        <h2>🎲 Random Fact Generator</h2>
+        <p id="randomFact">Click the button to discover something amazing!</p>
+        <button onclick="generateFact()">DISCOVER A FACT</button>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 FactZone. Keep Exploring. Keep Learning.</p>
+</footer>
+
+<script>
+const facts = [
+    "A day on Venus is longer than its year.",
+    "Wombats produce cube-shaped poop.",
+    "Bananas are botanically classified as berries.",
+    "The Eiffel Tower can become slightly taller in hot weather.",
+    "An adult human has 206 bones.",
+    "There are more possible chess games than atoms in the observable universe.",
+    "Jellyfish have existed for hundreds of millions of years.",
+    "The Moon is slowly moving away from Earth.",
+    "A group of flamingos is called a flamboyance.",
+    "Some turtles can breathe through specialized tissues near their tails."
+];
+
+function generateFact() {
+    const randomIndex = Math.floor(Math.random() * facts.length);
+    document.getElementById("randomFact").textContent = facts[randomIndex];
+}
+</script>
+
+</body>
+</html>

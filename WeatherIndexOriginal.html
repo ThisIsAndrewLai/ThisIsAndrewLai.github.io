@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeatherIndex | Weather Encyclopedia</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1424;
+    color: white;
+}
+
+header {
+    background: linear-gradient(120deg, #123b67, #172c50, #351c54);
+    padding: 45px 20px;
+    text-align: center;
+    border-bottom: 2px solid #3288bd;
+}
+
+header h1 {
+    font-size: 42px;
+    letter-spacing: 2px;
+}
+
+header h1 span {
+    color: #62d6ff;
+}
+
+header p {
+    margin-top: 12px;
+    color: #c5d8ef;
+}
+
+nav {
+    background: #111e32;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: #a8dfff;
+    text-decoration: none;
+    margin: 0 14px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #193d60, #26335c);
+    padding: 35px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+}
+
+.hero h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #c4d7ed;
+    line-height: 1.7;
+}
+
+.search {
+    width: 100%;
+    padding: 16px;
+    margin: 20px 0;
+    border: 1px solid #355477;
+    border-radius: 10px;
+    background: #15243a;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.search:focus {
+    border-color: #55caff;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filters button {
+    padding: 10px 17px;
+    border-radius: 20px;
+    border: 1px solid #345575;
+    background: #172941;
+    color: #c8e6ff;
+    cursor: pointer;
+}
+
+.filters button:hover,
+.filters button.active {
+    background: #187db4;
+    color: white;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #142238;
+    border: 1px solid #263e5c;
+    padding: 22px;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #55caff;
+    box-shadow: 0 5px 22px #147bb533;
+}
+
+.emoji {
+    font-size: 36px;
+    margin-bottom: 14px;
+}
+
+.card h3 {
+    color: #77d5ff;
+    margin-bottom: 9px;
+}
+
+.card p {
+    color: #b4c4d8;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.category {
+    display: inline-block;
+    color: #8fdcff;
+    background: #1b3956;
+    padding: 5px 9px;
+    font-size: 11px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #172a43;
+    border: 1px solid #4a8bb5;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 500px;
+    width: 100%;
+}
+
+.modal-content h2 {
+    color: #70d4ff;
+    margin: 12px 0;
+}
+
+.modal-content p {
+    color: #c8d8e9;
+    line-height: 1.7;
+}
+
+.close {
+    float: right;
+    background: #294562;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+footer {
+    margin-top: 60px;
+    padding: 30px;
+    background: #101d30;
+    text-align: center;
+    color: #829ab4;
+}
+
+#count {
+    color: #71d5ff;
+    margin-bottom: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌦️ Weather<span>Index</span></h1>
+    <p>The ultimate encyclopedia of weather phenomena</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#index">Weather Index</a>
+    <a href="#about">About</a>
+</nav>
+
+<div class="container">
+
+<section class="hero">
+    <h2>Explore the World of Weather</h2>
+    <p>
+        From beautiful rainbows to powerful thunderstorms,
+        discover the incredible phenomena that shape our planet.
+        Search, explore, and learn about all kinds of weather!
+    </p>
+</section>
+
+<section id="index">
+    <h2>🌍 Weather Encyclopedia</h2>
+    <input
+        type="text"
+        class="search"
+        id="search"
+        placeholder="🔍 Search weather phenomena..."
+    >
+
+    <div class="filters" id="filters">
+        <button class="active" data-category="All">All</button>
+        <button data-category="Rain">Rain</button>
+        <button data-category="Snow">Snow</button>
+        <button data-category="Storms">Storms</button>
+        <button data-category="Clouds">Clouds</button>
+        <button data-category="Wind">Wind</button>
+        <button data-category="Extreme">Extreme Weather</button>
+        <button data-category="Other">Other</button>
+    </div>
+
+    <p id="count"></p>
+    <div class="grid" id="weatherGrid"></div>
+</section>
+
+<section id="about" style="margin-top:60px">
+    <h2>About WeatherIndex</h2>
+    <p style="color:#afc4dc;line-height:1.8;margin-top:12px">
+        WeatherIndex is an educational encyclopedia dedicated
+        to exploring weather phenomena around the world.
+        Learn about the atmosphere, clouds, precipitation,
+        storms, and much more!
+    </p>
+</section>
+
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal()">✕ Close</button>
+        <div id="modalEmoji" class="emoji"></div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+        <span id="modalCategory" class="category"></span>
+    </div>
+</div>
+
+<footer>
+    <h3>🌦️ WeatherIndex</h3>
+    <p>Explore. Discover. Understand.</p>
+    <p style="margin-top:10px">Educational Weather Encyclopedia</p>
+</footer>
+
+<script>
+
+const weather = [
+
+{ name:"Rain", emoji:"🌧️", category:"Rain",
+description:"Rain is liquid precipitation that falls from clouds when water droplets become large and heavy enough. It is an important part of Earth's water cycle." },
+
+{ name:"Drizzle", emoji:"🌦️", category:"Rain",
+description:"Drizzle consists of very small water droplets falling slowly from low clouds." },
+
+{ name:"Freezing Rain", emoji:"🧊", category:"Rain",
+description:"Freezing rain falls as liquid droplets that freeze when they touch cold surfaces, creating a slippery layer of ice." },
+
+{ name:"Downpour", emoji:"🌧️", category:"Rain",
+description:"A downpour is a period of very heavy rainfall over a relatively short time." },
+
+{ name:"Snow", emoji:"❄️", category:"Snow",
+description:"Snow forms when water vapour freezes into ice crystals in clouds. These crystals join together to form snowflakes." },
+
+{ name:"Blizzard", emoji:"🌨️", category:"Snow",
+description:"A blizzard is a severe snowstorm with strong winds and greatly reduced visibility." },
+
+{ name:"Sleet", emoji:"🌨️", category:"Snow",
+description:"Sleet consists of small ice pellets that form when raindrops freeze before reaching the ground." },
+
+{ name:"Hail", emoji:"🧊", category:"Snow",
+description:"Hailstones are balls or irregular lumps of ice that grow inside powerful thunderstorms." },
+
+{ name:"Thunderstorm", emoji:"⛈️", category:"Storms",
+description:"A thunderstorm is a storm containing lightning and thunder. It can also produce heavy rain, strong winds, and hail." },
+
+{ name:"Supercell", emoji:"🌩️", category:"Storms",
+description:"A supercell is a powerful thunderstorm with a rotating updraft. Some supercells can produce severe weather." },
+
+{ name:"Squall", emoji:"💨", category:"Storms",
+description:"A squall is a sudden increase in wind speed, sometimes accompanied by rain or thunderstorms." },
+
+{ name:"Ice Storm", emoji:"🧊", category:"Storms",
+description:"An ice storm occurs when freezing rain coats outdoor surfaces with ice." },
+
+{ name:"Cumulus", emoji:"☁️", category:"Clouds",
+description:"Cumulus clouds are fluffy clouds with relatively flat bases. They often appear during fair weather." },
+
+{ name:"Stratus", emoji:"🌫️", category:"Clouds",
+description:"Stratus clouds are low, flat, gray clouds that often cover much of the sky." },
+
+{ name:"Cirrus", emoji:"🌤️", category:"Clouds",
+description:"Cirrus clouds are thin, wispy clouds made mostly of ice crystals at high altitudes." },
+
+{ name:"Cumulonimbus", emoji:"⛈️", category:"Clouds",
+description:"Cumulonimbus clouds are enormous vertical clouds associated with thunderstorms and sometimes severe weather." },
+
+{ name:"Fog", emoji:"🌫️", category:"Other",
+description:"Fog is a cloud of tiny water droplets near the ground that reduces visibility." },
+
+{ name:"Mist", emoji:"🌁", category:"Other",
+description:"Mist is similar to fog but generally allows greater visibility." },
+
+{ name:"Rainbow", emoji:"🌈", category:"Other",
+description:"A rainbow appears when sunlight is refracted, reflected, and dispersed inside water droplets." },
+
+{ name:"Aurora", emoji:"🌌", category:"Other",
+description:"Auroras are colorful lights in the sky caused by interactions between charged particles and gases in Earth's upper atmosphere." },
+
+{ name:"Drought", emoji:"☀️", category:"Extreme",
+description:"A drought is an extended period of unusually low precipitation that can cause water shortages." },
+
+{ name:"Heatwave", emoji:"🔥", category:"Extreme",
+description:"A heatwave is a prolonged period of unusually hot weather compared with typical local conditions." },
+
+{ name:"Cold Wave", emoji:"🥶", category:"Extreme",
+description:"A cold wave is a period of unusually cold weather that can affect people, plants, animals, and infrastructure." },
+
+{ name:"Tornado", emoji:"🌪️", category:"Extreme",
+description:"A tornado is a violently rotating column of air extending from a thunderstorm cloud toward the ground." },
+
+{ name:"Hurricane", emoji:"🌀", category:"Extreme",
+description:"A hurricane is a powerful tropical cyclone that forms over warm ocean waters in the Atlantic or northeastern Pacific." },
+
+{ name:"Typhoon", emoji:"🌀", category:"Extreme",
+description:"A typhoon is a powerful tropical cyclone occurring in the northwestern Pacific Ocean." },
+
+{ name:"Cyclone", emoji:"🌀", category:"Extreme",
+description:"Cyclone is a general term for a rotating weather system. Tropical cyclones have different regional names." },
+
+{ name:"Dust Storm", emoji:"🌪️", category:"Wind",
+description:"A dust storm occurs when strong winds lift large amounts of loose dust and sand into the atmosphere." },
+
+{ name:"Sandstorm", emoji:"🏜️", category:"Wind",
+description:"A sandstorm is a strong wind event that carries large quantities of sand through the air." },
+
+{ name:"Gale", emoji:"💨", category:"Wind",
+description:"A gale is a strong wind, often occurring over oceans and coastal areas." },
+
+{ name:"Monsoon", emoji:"🌧️", category:"Rain",
+description:"A monsoon is a seasonal change in prevailing winds that often brings a distinct wet or dry season." }
+
+];
+
+let currentCategory = "All";
+
+function render() {
+    const query = document.getElementById("search").value.toLowerCase();
+
+    const results = weather.filter(item => {
+        const matchesCategory =
+            currentCategory === "All" ||
+            item.category === currentCategory;
+
+        const matchesSearch =
+            item.name.toLowerCase().includes(query) ||
+            item.description.toLowerCase().includes(query) ||
+            item.category.toLowerCase().includes(query);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    document.getElementById("count").textContent =
+        `Showing ${results.length} of ${weather.length} phenomena`;
+
+    document.getElementById("weatherGrid").innerHTML =
+        results.map((item, index) => `
+            <div class="card" onclick="openModal('${item.name.replace(/'/g, "\\'")}')">
+                <div class="emoji">${item.emoji}</div>
+                <h3>${item.name}</h3>
+                <p>${item.description}</p>
+                <span class="category">${item.category}</span>
+            </div>
+        `).join("");
+
+    if (results.length === 0) {
+        document.getElementById("weatherGrid").innerHTML =
+            "<p>No weather phenomena found. Try another search!</p>";
+    }
+}
+
+document.getElementById("search").addEventListener("input", render);
+
+document.querySelectorAll(".filters button").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelector(".filters .active").classList.remove("active");
+        button.classList.add("active");
+        currentCategory = button.dataset.category;
+        render();
+    });
+});
+
+function openModal(name) {
+    const item = weather.find(w => w.name === name);
+    if (!item) return;
+
+    document.getElementById("modalEmoji").textContent = item.emoji;
+    document.getElementById("modalTitle").textContent = item.name;
+    document.getElementById("modalDescription").textContent = item.description;
+    document.getElementById("modalCategory").textContent = item.category;
+    document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+document.getElementById("modal").addEventListener("click", e => {
+    if (e.target.id === "modal") closeModal();
+});
+
+render();
+
+</script>
+
+</body>
+</html>

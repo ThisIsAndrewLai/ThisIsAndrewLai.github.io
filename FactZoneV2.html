@@ -1,0 +1,993 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FactZone V2 | Explore the Unknown</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cyan: #00e5ff;
+    --bg: #090d18;
+    --panel: #111a2b;
+    --border: #263751;
+    --muted: #9caec9;
+}
+
+body {
+    background: var(--bg);
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: #0b1120;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    color: var(--cyan);
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #00e5ff66;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--cyan);
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px 55px;
+    background: radial-gradient(ellipse at top, #12334a 0%, transparent 65%);
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+    text-shadow: 0 0 25px #00e5ff66;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+}
+
+.section {
+    margin: 45px 0;
+    scroll-margin-top: 90px;
+}
+
+.section-title {
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.daily {
+    background: linear-gradient(120deg, #102b40, #111a2b);
+    border: 1px solid #007c9b;
+    box-shadow: 0 0 25px #00e5ff12;
+}
+
+.daily h2 {
+    color: var(--cyan);
+    margin-bottom: 15px;
+}
+
+.daily p {
+    color: #c6d5e9;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.daily-label {
+    display: inline-block;
+    color: #07131c;
+    background: var(--cyan);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.search-box {
+    width: 100%;
+    background: #0a1221;
+    border: 1px solid var(--border);
+    color: white;
+    padding: 15px;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 18px;
+}
+
+.search-box:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 12px #00e5ff22;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.category {
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    background: #111a2b;
+    color: #b8c5dc;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.category:hover,
+.category.active {
+    background: #00d9f5;
+    color: #06101b;
+    border-color: var(--cyan);
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.fact-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 23px;
+    transition: .3s;
+}
+
+.fact-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--cyan);
+    box-shadow: 0 0 22px #00e5ff22;
+}
+
+.emoji {
+    font-size: 38px;
+    margin-bottom: 14px;
+}
+
+.fact-card h3 {
+    color: var(--cyan);
+    margin-bottom: 10px;
+}
+
+.fact-card p {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.tag {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--cyan);
+    font-size: 11px;
+    background: #00e5ff13;
+    padding: 5px 9px;
+    border-radius: 5px;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+button {
+    cursor: pointer;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.small-btn {
+    border: 1px solid var(--border);
+    background: #17253a;
+    color: white;
+    padding: 9px 12px;
+    border-radius: 7px;
+}
+
+.small-btn:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.primary-btn {
+    background: var(--cyan);
+    color: #06101b;
+    border: none;
+    padding: 13px 23px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.primary-btn:hover {
+    background: white;
+    box-shadow: 0 0 18px #00e5ff88;
+    transform: scale(1.03);
+}
+
+.random-section,
+.quiz-section {
+    text-align: center;
+}
+
+.random-section h2,
+.quiz-section h2 {
+    margin-bottom: 18px;
+}
+
+.random-text {
+    min-height: 65px;
+    color: #b8c5dc;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+.quiz-question {
+    color: var(--cyan);
+    font-size: 20px;
+    margin: 20px 0;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 10px;
+    max-width: 550px;
+    margin: 20px auto;
+}
+
+.quiz-option {
+    background: #0c1729;
+    color: white;
+    border: 1px solid var(--border);
+    padding: 14px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.quiz-option:hover:not(:disabled) {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.quiz-option:disabled {
+    cursor: default;
+    opacity: .8;
+}
+
+.feedback {
+    min-height: 28px;
+    margin: 15px 0;
+    color: var(--cyan);
+    font-weight: bold;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat {
+    background: #0c1729;
+    padding: 20px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    color: var(--cyan);
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 35px;
+    grid-column: 1 / -1;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #66758e;
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    line-height: 1.8;
+}
+
+@media(max-width:650px) {
+    header {
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FACTZONE.</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#facts">Explore</a>
+        <a href="#favorites">Favorites</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#stats">Stats</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Discover the <span>Unknown.</span></h1>
+    <p>Explore the universe of knowledge.<br>
+    Learn something new every single day.</p>
+</section>
+
+<main class="container">
+
+<!-- DAILY FACT -->
+<section class="section">
+    <div class="panel daily">
+        <span class="daily-label">⭐ DAILY DISCOVERY</span>
+        <h2>Fact of the Day</h2>
+        <p id="dailyFact"></p>
+    </div>
+</section>
+
+<!-- SEARCH AND CATEGORIES -->
+<section class="section" id="facts">
+    <h2 class="section-title">🌎 Explore Amazing Facts</h2>
+
+    <input
+        type="text"
+        class="search-box"
+        id="search"
+        placeholder="🔎 Search facts... (e.g. space, sharks, history)"
+    >
+
+    <div class="categories" id="categories"></div>
+
+    <div class="facts" id="factGrid"></div>
+</section>
+
+<!-- RANDOM FACT -->
+<section class="section" id="random">
+    <div class="panel random-section">
+        <h2>🎲 Random Fact Generator</h2>
+        <p class="random-text" id="randomText">
+            Ready to discover something amazing?
+        </p>
+        <button class="primary-btn" onclick="randomFact()">
+            DISCOVER A FACT
+        </button>
+    </div>
+</section>
+
+<!-- FAVORITES -->
+<section class="section" id="favorites">
+    <h2 class="section-title">⭐ Your Favorite Facts</h2>
+    <div class="facts" id="favoriteGrid"></div>
+</section>
+
+<!-- QUIZ -->
+<section class="section" id="quiz">
+    <div class="panel quiz-section">
+        <h2>🧠 FactZone Challenge</h2>
+        <p style="color:var(--muted)">
+            Test your knowledge. Can you get them all right?
+        </p>
+
+        <div class="quiz-question" id="question">
+            Ready for the challenge?
+        </div>
+
+        <div class="quiz-options" id="options"></div>
+
+        <p class="feedback" id="feedback"></p>
+
+        <button class="primary-btn" id="quizButton" onclick="startQuiz()">
+            START QUIZ
+        </button>
+
+        <p style="color:var(--muted);margin-top:15px">
+            Score: <span id="score">0</span> |
+            Questions: <span id="progress">0</span>/10
+        </p>
+    </div>
+</section>
+
+<!-- STATISTICS -->
+<section class="section" id="stats">
+    <h2 class="section-title">📊 Your Discovery Statistics</h2>
+    <div class="panel stats">
+        <div class="stat">
+            <strong id="discovered">0</strong>
+            <span>Facts Discovered</span>
+        </div>
+
+        <div class="stat">
+            <strong id="saved">0</strong>
+            <span>Saved Favorites</span>
+        </div>
+
+        <div class="stat">
+            <strong id="streak">0</strong>
+            <span>Day Streak 🔥</span>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <strong style="color:var(--cyan)">FACTZONE V2</strong>
+    <p>Explore. Discover. Learn.</p>
+    <p>© 2026 FactZone. All rights reserved.</p>
+</footer>
+
+<script>
+
+// ===================================
+// FACT DATABASE
+// ===================================
+
+const facts = [
+{
+    id:1, emoji:"🐙", title:"Three Hearts",
+    category:"Animals",
+    text:"Octopuses have three hearts! Two pump blood to the gills, while one pumps it to the rest of the body."
+},
+{
+    id:2, emoji:"🌌", title:"The Silent Universe",
+    category:"Space",
+    text:"Sound cannot travel through the vacuum of space because there is no medium to carry sound waves."
+},
+{
+    id:3, emoji:"🦈", title:"Ancient Sharks",
+    category:"Animals",
+    text:"Sharks have existed for more than 400 million years, making them older than trees."
+},
+{
+    id:4, emoji:"⚡", title:"Lightning Power",
+    category:"Science",
+    text:"Lightning can heat the surrounding air to temperatures hotter than the surface of the Sun."
+},
+{
+    id:5, emoji:"🪐", title:"Saturn's Density",
+    category:"Space",
+    text:"Saturn has an average density lower than water. In a hypothetical giant bathtub, it would float!"
+},
+{
+    id:6, emoji:"🦋", title:"Taste With Feet",
+    category:"Animals",
+    text:"Butterflies have taste receptors on their feet that help them identify suitable plants."
+},
+{
+    id:7, emoji:"🏛️", title:"Ancient Pyramids",
+    category:"History",
+    text:"The Great Pyramid of Giza was the tallest human-made structure in the world for thousands of years."
+},
+{
+    id:8, emoji:"💻", title:"First Computer Bug",
+    category:"Technology",
+    text:"In 1947, engineers found an actual moth trapped in a computer relay and recorded it in their logbook."
+},
+{
+    id:9, emoji:"🌍", title:"Moving Continents",
+    category:"Geography",
+    text:"Earth's tectonic plates move slowly over time, changing the positions of continents."
+},
+{
+    id:10, emoji:"🍯", title:"Ancient Honey",
+    category:"Science",
+    text:"Honey's low moisture content and acidity help it resist spoilage when properly stored."
+},
+{
+    id:11, emoji:"🌕", title:"The Moon Moves",
+    category:"Space",
+    text:"The Moon is slowly moving away from Earth at approximately 3.8 centimeters per year."
+},
+{
+    id:12, emoji:"🦩", title:"Flamboyance",
+    category:"Animals",
+    text:"A group of flamingos is called a flamboyance."
+},
+{
+    id:13, emoji:"🧬", title:"DNA Instructions",
+    category:"Science",
+    text:"DNA contains the biological instructions used by living organisms to develop and function."
+},
+{
+    id:14, emoji:"🌳", title:"Living Giants",
+    category:"Nature",
+    text:"Some giant sequoia trees can live for more than 3,000 years."
+},
+{
+    id:15, emoji:"🎮", title:"Video Game History",
+    category:"Technology",
+    text:"Pong, released in 1972, became one of the earliest commercially successful arcade video games."
+},
+{
+    id:16, emoji:"🗺️", title:"Tiny Country",
+    category:"Geography",
+    text:"Vatican City is the smallest independent country in the world by area."
+},
+{
+    id:17, emoji:"🦴", title:"Human Skeleton",
+    category:"Science",
+    text:"Most adults have 206 bones in their skeleton."
+},
+{
+    id:18, emoji:"🚀", title:"Voyager 1",
+    category:"Space",
+    text:"Voyager 1, launched in 1977, became the first spacecraft to enter interstellar space."
+},
+{
+    id:19, emoji:"📚", title:"Oxford University",
+    category:"History",
+    text:"Teaching at the University of Oxford existed before the Aztec Empire was founded."
+},
+{
+    id:20, emoji:"🐢", title:"Turtle Breathing",
+    category:"Animals",
+    text:"Some aquatic turtles can absorb oxygen through specialized tissues near their tails."
+}
+];
+
+// ===================================
+// QUIZ DATABASE
+// ===================================
+
+const questions = [
+{
+ q:"Which planet has a day longer than its year?",
+ a:["Mars","Venus","Jupiter","Mercury"],
+ correct:1
+},
+{
+ q:"How many hearts does an octopus have?",
+ a:["One","Two","Three","Four"],
+ correct:2
+},
+{
+ q:"What is the smallest independent country?",
+ a:["Monaco","Malta","Vatican City","Nauru"],
+ correct:2
+},
+{
+ q:"What is the average number of bones in an adult?",
+ a:["106","206","306","406"],
+ correct:1
+},
+{
+ q:"Which animal has taste receptors on its feet?",
+ a:["Butterfly","Elephant","Tiger","Penguin"],
+ correct:0
+},
+{
+ q:"Which planet would float in water in theory?",
+ a:["Earth","Mars","Saturn","Neptune"],
+ correct:2
+},
+{
+ q:"What is the Moon slowly doing?",
+ a:["Getting closer","Moving away","Disappearing","Growing"],
+ correct:1
+},
+{
+ q:"Which spacecraft entered interstellar space first?",
+ a:["Apollo 11","Voyager 1","Hubble","Pioneer 10"],
+ correct:1
+},
+{
+ q:"What is a group of flamingos called?",
+ a:["A flock","A flamboyance","A colony","A parade"],
+ correct:1
+},
+{
+ q:"Which ancient structure was once the tallest human-made structure?",
+ a:["Colosseum","Great Pyramid of Giza","Eiffel Tower","Parthenon"],
+ correct:1
+}
+];
+
+// ===================================
+// STORAGE
+// ===================================
+
+function getData(key, fallback) {
+    try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : JSON.parse(value);
+    } catch {
+        return fallback;
+    }
+}
+
+function saveData(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+    } catch {}
+}
+
+let favorites = getData("fzFavorites", []);
+let discovered = getData("fzDiscovered", []);
+let activeCategory = "All";
+
+// ===================================
+// DAILY STREAK
+// ===================================
+
+function updateStreak() {
+    const today = new Date().toDateString();
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+
+    let last = localStorage.getItem("fzLastVisit");
+    let streak = Number(localStorage.getItem("fzStreak")) || 0;
+
+    if (last !== today) {
+        streak = last === yesterday ? streak + 1 : 1;
+        localStorage.setItem("fzLastVisit", today);
+        localStorage.setItem("fzStreak", streak);
+    }
+
+    return streak;
+}
+
+// ===================================
+// FACT OF THE DAY
+// ===================================
+
+function showDailyFact() {
+    const start = new Date();
+    const dayNumber = Math.floor(
+        new Date(start.getFullYear(), start.getMonth(), start.getDate()).getTime()
+        / 86400000
+    );
+
+    const fact = facts[dayNumber % facts.length];
+
+    document.getElementById("dailyFact").textContent =
+        fact.emoji + " " + fact.title + ": " + fact.text;
+}
+
+// ===================================
+// CATEGORIES
+// ===================================
+
+const categories = [
+    "All", "Space", "Animals", "Science",
+    "History", "Technology", "Geography", "Nature"
+];
+
+function createCategories() {
+    document.getElementById("categories").innerHTML =
+        categories.map(category => `
+            <button class="category ${activeCategory === category ? "active" : ""}"
+            onclick="selectCategory('${category}')">
+            ${category}
+            </button>
+        `).join("");
+}
+
+function selectCategory(category) {
+    activeCategory = category;
+    createCategories();
+    renderFacts();
+}
+
+// ===================================
+// FACT CARDS
+// ===================================
+
+function factCard(fact) {
+    const saved = favorites.includes(fact.id);
+
+    return `
+    <article class="fact-card">
+        <div class="emoji">${fact.emoji}</div>
+        <h3>${fact.title}</h3>
+        <p>${fact.text}</p>
+        <span class="tag">${fact.category}</span>
+
+        <div class="card-actions">
+            <button class="small-btn"
+                onclick="toggleFavorite(${fact.id})">
+                ${saved ? "⭐ Saved" : "☆ Save"}
+            </button>
+            <button class="small-btn"
+                onclick="discover(${fact.id})">
+                Explore →
+            </button>
+        </div>
+    </article>`;
+}
+
+function renderFacts() {
+    const search = document.getElementById("search").value.toLowerCase();
+
+    const filtered = facts.filter(fact => {
+        const matchesCategory =
+            activeCategory === "All" ||
+            fact.category === activeCategory;
+
+        const matchesSearch =
+            (fact.title + " " + fact.text + " " + fact.category)
+            .toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    document.getElementById("factGrid").innerHTML =
+        filtered.length
+        ? filtered.map(factCard).join("")
+        : '<div class="empty">No facts found. Try another search!</div>';
+}
+
+document.getElementById("search").addEventListener("input", renderFacts);
+
+// ===================================
+// FAVORITES
+// ===================================
+
+function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+        favorites = favorites.filter(x => x !== id);
+    } else {
+        favorites.push(id);
+    }
+
+    saveData("fzFavorites", favorites);
+    renderFacts();
+    renderFavorites();
+    updateStats();
+}
+
+function renderFavorites() {
+    const favoriteFacts = facts.filter(f =>
+        favorites.includes(f.id)
+    );
+
+    document.getElementById("favoriteGrid").innerHTML =
+        favoriteFacts.length
+        ? favoriteFacts.map(factCard).join("")
+        : '<div class="empty">No favorites yet! Save a fact to see it here ⭐</div>';
+}
+
+// ===================================
+// DISCOVERED FACTS
+// ===================================
+
+function discover(id) {
+    if (!discovered.includes(id)) {
+        discovered.push(id);
+        saveData("fzDiscovered", discovered);
+    }
+
+    const fact = facts.find(f => f.id === id);
+
+    document.getElementById("randomText").textContent =
+        fact.emoji + " " + fact.title + ": " + fact.text;
+
+    updateStats();
+
+    document.getElementById("random").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+// ===================================
+// RANDOM FACT
+// ===================================
+
+function randomFact() {
+    const fact = facts[Math.floor(Math.random() * facts.length)];
+
+    if (!discovered.includes(fact.id)) {
+        discovered.push(fact.id);
+        saveData("fzDiscovered", discovered);
+    }
+
+    document.getElementById("randomText").textContent =
+        fact.emoji + " " + fact.title + ": " + fact.text;
+
+    updateStats();
+}
+
+// ===================================
+// STATISTICS
+// ===================================
+
+function updateStats() {
+    document.getElementById("discovered").textContent =
+        discovered.length;
+
+    document.getElementById("saved").textContent =
+        favorites.length;
+
+    document.getElementById("streak").textContent =
+        updateStreak();
+}
+
+// ===================================
+// QUIZ SYSTEM
+// ===================================
+
+let quizList = [];
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function startQuiz() {
+    quizList = [...questions].sort(() => Math.random() - 0.5);
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("quizButton").textContent = "RESTART QUIZ";
+
+    showQuestion();
+}
+
+function showQuestion() {
+    answered = false;
+
+    if (currentQuestion >= 10) {
+        document.getElementById("question").textContent =
+            "🏆 Quiz Complete!";
+
+        document.getElementById("options").innerHTML = "";
+
+        document.getElementById("feedback").textContent =
+            "You scored " + score + " out of 10!";
+
+        document.getElementById("quizButton").textContent =
+            "PLAY AGAIN";
+
+        document.getElementById("progress").textContent = 10;
+        return;
+    }
+
+    const q = quizList[currentQuestion];
+
+    document.getElementById("question").textContent = q.q;
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("progress").textContent =
+        currentQuestion + 1;
+
+    document.getElementById("options").innerHTML =
+        q.a.map((answer, index) => `
+            <button class="quiz-option"
+                onclick="answerQuestion(${index})">
+                ${answer}
+            </button>
+        `).join("");
+}
+
+function answerQuestion(choice) {
+    if (answered) return;
+    answered = true;
+
+    const q = quizList[currentQuestion];
+    const buttons = document.querySelectorAll(".quiz-option");
+
+    if (choice === q.correct) {
+        score++;
+        document.getElementById("feedback").textContent =
+            "✓ CORRECT! Great job!";
+    } else {
+        document.getElementById("feedback").textContent =
+            "✗ Not quite! Correct answer: " + q.a[q.correct];
+    }
+
+    buttons.forEach(button => button.disabled = true);
+
+    document.getElementById("score").textContent = score;
+
+    currentQuestion++;
+
+    document.getElementById("quizButton").textContent =
+        currentQuestion === 10 ? "SEE RESULTS" : "NEXT QUESTION";
+
+    document.getElementById("quizButton").onclick = () => {
+        if (currentQuestion >= 10) {
+            showQuestion();
+        } else {
+            showQuestion();
+        }
+    };
+}
+
+// ===================================
+// INITIALIZATION
+// ===================================
+
+showDailyFact();
+createCategories();
+renderFacts();
+renderFavorites();
+updateStats();
+
+</script>
+
+</body>
+</html>

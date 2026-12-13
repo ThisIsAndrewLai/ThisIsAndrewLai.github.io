@@ -1,0 +1,1584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeatherIndex V2 | The Weather Encyclopedia</title>
+
+<style>
+:root {
+    --bg: #091321;
+    --panel: #111f32;
+    --panel2: #182b43;
+    --cyan: #53d5ff;
+    --blue: #238bd0;
+    --text: #eef7ff;
+    --muted: #9bb0c7;
+    --border: #263e59;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input, select { font: inherit; }
+
+button { cursor: pointer; }
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 245px;
+    height: 100vh;
+    background: #0d1b2c;
+    border-right: 1px solid var(--border);
+    padding: 25px 17px;
+    z-index: 20;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.logo span { color: var(--cyan); }
+
+.version {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.nav-title {
+    color: #718ba6;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 23px 0 10px;
+}
+
+.nav-link {
+    display: block;
+    padding: 12px;
+    margin: 4px 0;
+    border-radius: 8px;
+    color: #b9cce0;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: #183652;
+    color: var(--cyan);
+}
+
+.main {
+    margin-left: 245px;
+    padding: 28px 35px;
+    max-width: 1600px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.topbar small { color: var(--muted); }
+
+.topbar h1 { font-size: 25px; }
+
+.version-tag {
+    background: #123c59;
+    color: var(--cyan);
+    border: 1px solid #24658b;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.hero {
+    background:
+        radial-gradient(ellipse at 85% 15%, #277fb7 0%, transparent 38%),
+        linear-gradient(120deg, #143e64, #172b4e 65%, #30234e);
+    border: 1px solid #2a5c7e;
+    border-radius: 17px;
+    padding: 45px 38px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero h2 {
+    font-size: clamp(27px, 4vw, 43px);
+    max-width: 650px;
+    margin-bottom: 15px;
+}
+
+.hero h2 span { color: #6ce0ff; }
+
+.hero p {
+    color: #d0e4f7;
+    max-width: 580px;
+    line-height: 1.8;
+}
+
+.hero-label {
+    display: inline-block;
+    background: #ffffff19;
+    border: 1px solid #ffffff30;
+    padding: 7px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.stat strong {
+    display: block;
+    color: var(--cyan);
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.stat span { color: var(--muted); font-size: 12px; }
+
+.section {
+    margin: 42px 0;
+    scroll-margin-top: 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 { font-size: 22px; }
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.search-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.search {
+    flex: 1;
+    min-width: 0;
+    background: #14243a;
+    border: 1px solid #34506e;
+    color: white;
+    border-radius: 9px;
+    padding: 14px;
+    outline: none;
+}
+
+.search:focus { border-color: var(--cyan); }
+
+select {
+    background: #14243a;
+    color: white;
+    border: 1px solid #34506e;
+    padding: 12px;
+    border-radius: 9px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.filter {
+    background: #162941;
+    color: #bad0e4;
+    border: 1px solid #304963;
+    border-radius: 20px;
+    padding: 9px 13px;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.filter:hover, .filter.active {
+    background: #176b9e;
+    border-color: #48c6f6;
+    color: white;
+}
+
+.results-info {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.weather-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.weather-card {
+    background: linear-gradient(145deg, #172940, #101e31);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 19px;
+    cursor: pointer;
+    transition: .25s;
+    position: relative;
+    min-height: 190px;
+}
+
+.weather-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--cyan);
+    box-shadow: 0 8px 25px #1689bd22;
+}
+
+.card-emoji { font-size: 32px; margin-bottom: 13px; }
+
+.weather-card h3 {
+    font-size: 16px;
+    color: #83dcff;
+    margin-bottom: 8px;
+}
+
+.weather-card p {
+    color: #a9bdd2;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    gap: 8px;
+}
+
+.category-tag {
+    background: #1c3b57;
+    color: #9bdfff;
+    font-size: 10px;
+    padding: 5px 8px;
+    border-radius: 15px;
+}
+
+.favorite {
+    background: transparent;
+    border: none;
+    color: #7e94a9;
+    font-size: 19px;
+}
+
+.favorite.saved { color: #ffd76b; }
+
+.empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px;
+    background: var(--panel);
+    border-radius: 12px;
+    color: var(--muted);
+}
+
+.map-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.map-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.map-card .emoji { font-size: 30px; }
+
+.map-card h3 { margin: 12px 0 8px; }
+
+.map-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 62px;
+}
+
+.map-card a {
+    display: inline-block;
+    color: var(--cyan);
+    margin-top: 15px;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.map-card a:hover { text-decoration: underline; }
+
+.about-box {
+    background: linear-gradient(120deg, #142c47, #192744);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 27px;
+    line-height: 1.8;
+    color: #c3d5e8;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 10px;
+    margin-top: 55px;
+    text-align: center;
+    color: #8298b1;
+    font-size: 12px;
+    line-height: 2;
+}
+
+footer strong { color: var(--cyan); }
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: #000c;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+}
+
+.modal-content {
+    background: #14253c;
+    border: 1px solid #3985b3;
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 570px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-emoji { font-size: 48px; margin: 20px 0 10px; }
+
+.modal-content h2 {
+    color: var(--cyan);
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    color: #c4d7e9;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.detail-label {
+    color: #76cfff;
+    font-weight: bold;
+    margin: 20px 0 7px;
+    font-size: 13px;
+}
+
+.close {
+    background: #29435e;
+    color: white;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 7px;
+}
+
+.modal-favorite {
+    background: #1d4662;
+    color: white;
+    border: 1px solid #3b759a;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+@media(max-width:1050px) {
+    .sidebar { width: 190px; }
+    .main { margin-left: 190px; padding: 22px; }
+    .weather-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+    }
+    .version, .nav-title { display: none; }
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 10px;
+    }
+    .nav-link { padding: 9px; margin: 0; }
+    .main { margin: 0; padding: 18px; }
+    .hero { padding: 28px 22px; }
+    .weather-grid, .map-grid { grid-template-columns: 1fr; }
+    .stats { gap: 8px; }
+    .stat { padding: 14px; }
+    .search-row { flex-direction: column; }
+    .topbar h1 { font-size: 19px; }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">🌦️ Weather<span>Index</span></div>
+    <div class="version">VERSION 2.0 • MASSIVE EDITION</div>
+
+    <nav>
+        <div class="nav-title">MAIN MENU</div>
+        <a class="nav-link active" href="#home">⌂ Dashboard</a>
+        <a class="nav-link" href="#index">🌍 Weather Index</a>
+        <a class="nav-link" href="#maps">🗺️ Weather Maps</a>
+        <a class="nav-link" href="#favorites">⭐ Favorites</a>
+
+        <div class="nav-title">INFORMATION</div>
+        <a class="nav-link" href="#about">ℹ️ About WeatherIndex</a>
+    </nav>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+    <div>
+        <small>WEATHER KNOWLEDGE CENTER</small>
+        <h1>Explore the Atmosphere</h1>
+    </div>
+    <div class="version-tag">V2.0 RELEASE</div>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-label">🌎 THE ULTIMATE WEATHER ENCYCLOPEDIA</div>
+    <h2>Discover the incredible world of <span>weather.</span></h2>
+    <p>
+        Explore storms, clouds, precipitation, atmospheric
+        phenomena, and extreme weather. Your journey into
+        meteorology starts here.
+    </p>
+</section>
+
+<div class="stats">
+    <div class="stat">
+        <strong id="totalCount">0</strong>
+        <span>Weather phenomena</span>
+    </div>
+    <div class="stat">
+        <strong id="categoryCount">0</strong>
+        <span>Categories</span>
+    </div>
+    <div class="stat">
+        <strong id="favoriteCount">0</strong>
+        <span>Saved favorites</span>
+    </div>
+    <div class="stat">
+        <strong>∞</strong>
+        <span>Things to discover</span>
+    </div>
+</div>
+
+<section id="index" class="section">
+    <div class="section-heading">
+        <div>
+            <h2>🌍 Weather Encyclopedia</h2>
+            <p>Explore our growing collection of weather phenomena.</p>
+        </div>
+    </div>
+
+    <div class="search-row">
+        <input class="search" id="search"
+            placeholder="🔍 Search by name, category, or description...">
+
+        <select id="sort">
+            <option value="default">Default order</option>
+            <option value="az">Alphabetical A-Z</option>
+            <option value="za">Alphabetical Z-A</option>
+        </select>
+    </div>
+
+    <div class="filters" id="filters">
+        <button class="filter active" data-category="All">All</button>
+        <button class="filter" data-category="Rain">🌧️ Rain</button>
+        <button class="filter" data-category="Snow">❄️ Snow & Ice</button>
+        <button class="filter" data-category="Storms">⛈️ Storms</button>
+        <button class="filter" data-category="Clouds">☁️ Clouds</button>
+        <button class="filter" data-category="Wind">💨 Wind</button>
+        <button class="filter" data-category="Extreme">🌪️ Extreme</button>
+        <button class="filter" data-category="Optical">🌈 Optical</button>
+        <button class="filter" data-category="Atmosphere">🌌 Atmosphere</button>
+    </div>
+
+    <div class="results-info" id="resultsInfo"></div>
+    <div class="weather-grid" id="weatherGrid"></div>
+</section>
+
+<section id="maps" class="section">
+    <div class="section-heading">
+        <div>
+            <h2>🗺️ Weather Maps & Radar</h2>
+            <p>Explore real-world weather maps through external services.</p>
+        </div>
+    </div>
+
+    <div class="map-grid">
+
+        <div class="map-card">
+            <div class="emoji">🌧️</div>
+            <h3>Rain Radar</h3>
+            <p>Explore precipitation, rain patterns, and storm movement around the world.</p>
+            <a href="https://www.rainviewer.com/weather-radar-map-live.html" target="_blank" rel="noopener">Open Rain Radar ↗</a>
+        </div>
+
+        <div class="map-card">
+            <div class="emoji">🌍</div>
+            <h3>Global Weather</h3>
+            <p>Explore global wind patterns, temperatures, and atmospheric conditions.</p>
+            <a href="https://earth.nullschool.net/" target="_blank" rel="noopener">Open Earth ↗</a>
+        </div>
+
+        <div class="map-card">
+            <div class="emoji">🛰️</div>
+            <h3>Satellite Imagery</h3>
+            <p>View satellite images of clouds, storms, and changing weather systems.</p>
+            <a href="https://zoom.earth/" target="_blank" rel="noopener">Open Zoom Earth ↗</a>
+        </div>
+
+        <div class="map-card">
+            <div class="emoji">🇨🇦</div>
+            <h3>Canadian Weather</h3>
+            <p>Check official Canadian forecasts, warnings, and weather information.</p>
+            <a href="https://weather.gc.ca/" target="_blank" rel="noopener">Environment Canada ↗</a>
+        </div>
+
+        <div class="map-card">
+            <div class="emoji">🌀</div>
+            <h3>Storm Tracking</h3>
+            <p>Explore tropical cyclone information and storm tracking resources.</p>
+            <a href="https://www.nhc.noaa.gov/" target="_blank" rel="noopener">NOAA Hurricane Center ↗</a>
+        </div>
+
+        <div class="map-card">
+            <div class="emoji">🌡️</div>
+            <h3>Weather Forecasts</h3>
+            <p>Explore temperature, precipitation, and forecast maps.</p>
+            <a href="https://www.windy.com/" target="_blank" rel="noopener">Open Windy ↗</a>
+        </div>
+
+    </div>
+</section>
+
+<section id="favorites" class="section">
+    <div class="section-heading">
+        <div>
+            <h2>⭐ Your Favorites</h2>
+            <p>Your personally saved weather phenomena.</p>
+        </div>
+    </div>
+    <div class="weather-grid" id="favoriteGrid"></div>
+</section>
+
+<section id="about" class="section">
+    <div class="section-heading">
+        <h2>ℹ️ About WeatherIndex</h2>
+    </div>
+    <div class="about-box">
+        <h3 style="color:#6ed8ff;margin-bottom:12px">
+            WeatherIndex V2.0
+        </h3>
+        WeatherIndex is an educational encyclopedia designed
+        to explore the science of weather and Earth's atmosphere.
+
+        <br><br>
+
+        Our goal is to make meteorology interesting and
+        accessible to everyone, from beginners to weather enthusiasts.
+
+        <br><br>
+
+        <strong style="color:#6ed8ff">Our mission:</strong>
+        Explore. Discover. Understand.
+
+        <br><br>
+
+        This website is an educational resource. Its encyclopedia
+        descriptions are informational, not live weather forecasts.
+    </div>
+</section>
+
+<footer>
+    <strong>🌦️ WEATHERINDEX V2.0</strong><br>
+    The Ultimate Weather Encyclopedia<br>
+    Explore. Discover. Understand.<br>
+    <span>Educational project • 2026</span>
+</footer>
+
+</main>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <div class="modal-top">
+            <span class="category-tag" id="modalCategory"></span>
+            <button class="close" onclick="closeModal()">✕ Close</button>
+        </div>
+
+        <div class="modal-emoji" id="modalEmoji"></div>
+        <h2 id="modalTitle"></h2>
+
+        <div class="detail-label">DESCRIPTION</div>
+        <p id="modalDescription"></p>
+
+        <div class="detail-label">HOW DOES IT FORM?</div>
+        <p id="modalFormation"></p>
+
+        <div class="detail-label">DID YOU KNOW?</div>
+        <p id="modalFact"></p>
+
+        <div class="detail-label">WEATHER SEVERITY</div>
+        <p id="modalSeverity"></p>
+
+        <button class="modal-favorite" id="modalFavorite">
+            ⭐ Add to Favorites
+        </button>
+    </div>
+</div>
+
+<script>
+
+// ============================================
+// WEATHERINDEX V2 - WEATHER DATABASE
+// ============================================
+
+const weather = [
+
+{
+name:"Rain",emoji:"🌧️",category:"Rain",
+description:"Liquid water droplets falling from clouds to Earth's surface.",
+formation:"Water evaporates, rises, cools, and condenses into cloud droplets. Droplets grow and eventually fall as precipitation.",
+fact:"Rain is a major part of Earth's water cycle.",
+severity:"Varies from light rainfall to dangerous flooding."
+},
+
+{
+name:"Drizzle",emoji:"🌦️",category:"Rain",
+description:"Very small liquid water droplets falling slowly from low clouds.",
+formation:"Tiny cloud droplets combine and become large enough to fall.",
+fact:"Drizzle droplets are generally smaller than raindrops.",
+severity:"Usually low."
+},
+
+{
+name:"Downpour",emoji:"🌧️",category:"Rain",
+description:"A short period of very heavy rainfall.",
+formation:"Large amounts of moisture and strong upward air movement produce intense precipitation.",
+fact:"Downpours can cause flash flooding.",
+severity:"Potentially high."
+},
+
+{
+name:"Freezing Rain",emoji:"🧊",category:"Rain",
+description:"Liquid raindrops that freeze when they touch surfaces below freezing.",
+formation:"Snow melts into rain in a warmer layer of air, then reaches freezing surfaces.",
+fact:"Freezing rain can create dangerous ice accumulation.",
+severity:"High."
+},
+
+{
+name:"Rain Shower",emoji:"🌦️",category:"Rain",
+description:"A relatively brief period of rainfall, often with changing intensity.",
+formation:"Localized clouds produce precipitation over a limited area.",
+fact:"One neighborhood can experience a shower while another stays dry.",
+severity:"Usually low to moderate."
+},
+
+{
+name:"Monsoon Rain",emoji:"🌧️",category:"Rain",
+description:"Seasonal rainfall associated with changing prevailing wind patterns.",
+formation:"Seasonal wind shifts transport moist air from oceans over land.",
+fact:"Monsoon seasons are essential water sources for many regions.",
+severity:"Can be very high."
+},
+
+{
+name:"Virga",emoji:"🌦️",category:"Rain",
+description:"Precipitation that falls from clouds but evaporates before reaching the ground.",
+formation:"Raindrops or ice crystals enter a layer of dry air and evaporate or sublimate.",
+fact:"Virga can create beautiful streaks below clouds.",
+severity:"Usually low."
+},
+
+{
+name:"Cloudburst",emoji:"⛈️",category:"Rain",
+description:"An extremely intense rainfall event over a small area.",
+formation:"Strong atmospheric instability and concentrated moisture produce exceptional rainfall.",
+fact:"Cloudbursts can trigger sudden flash floods.",
+severity:"Very high."
+},
+
+{
+name:"Acid Rain",emoji:"🌧️",category:"Rain",
+description:"Precipitation made unusually acidic by atmospheric pollutants.",
+formation:"Sulfur dioxide and nitrogen oxides react with water and other substances in the atmosphere.",
+fact:"Acid deposition can damage ecosystems and buildings.",
+severity:"Environmental concern."
+},
+
+{
+name:"Snow",emoji:"❄️",category:"Snow",
+description:"Precipitation made of ice crystals that join together into snowflakes.",
+formation:"Water vapour forms ice crystals inside cold clouds, which grow and fall.",
+fact:"Snowflakes have many different shapes.",
+severity:"Varies."
+},
+
+{
+name:"Blizzard",emoji:"🌨️",category:"Snow",
+description:"A severe snowstorm with strong winds and greatly reduced visibility.",
+formation:"Snowfall or blowing snow combines with strong winds for an extended period.",
+fact:"Blizzards can make travel extremely dangerous.",
+severity:"Very high."
+},
+
+{
+name:"Sleet",emoji:"🌨️",category:"Snow",
+description:"Small ice pellets that fall from clouds.",
+formation:"Snowflakes melt in warmer air and refreeze before reaching the ground.",
+fact:"The word sleet can mean different forms of precipitation in different countries.",
+severity:"Moderate."
+},
+
+{
+name:"Hail",emoji:"🧊",category:"Snow",
+description:"Hard balls or irregular pieces of ice that fall from thunderstorms.",
+formation:"Strong thunderstorm updrafts carry ice particles through supercooled water droplets.",
+fact:"Hailstones can become very large in powerful storms.",
+severity:"Potentially high."
+},
+
+{
+name:"Graupel",emoji:"❄️",category:"Snow",
+description:"Soft, small pellets of ice formed when supercooled droplets freeze onto snow crystals.",
+formation:"Snow crystals collect supercooled cloud droplets that freeze on contact.",
+fact:"Graupel is sometimes called soft hail.",
+severity:"Usually low."
+},
+
+{
+name:"Diamond Dust",emoji:"✨",category:"Snow",
+description:"Tiny ice crystals suspended in very cold air near the ground.",
+formation:"Water vapour freezes directly into small ice crystals in cold, humid air.",
+fact:"Diamond dust can sparkle in sunlight.",
+severity:"Usually low."
+},
+
+{
+name:"Ice Storm",emoji:"🧊",category:"Snow",
+description:"A storm in which freezing rain creates significant ice accumulation.",
+formation:"Liquid precipitation freezes on contact with cold surfaces.",
+fact:"Ice accumulation can damage trees and power lines.",
+severity:"Very high."
+},
+
+{
+name:"Snow Squall",emoji:"🌨️",category:"Snow",
+description:"A sudden, intense burst of snow accompanied by strong winds and reduced visibility.",
+formation:"Cold air moves across relatively warmer surfaces or through unstable atmospheric conditions.",
+fact:"Snow squalls can cause sudden dangerous road conditions.",
+severity:"High."
+},
+
+{
+name:"Thundersnow",emoji:"⛈️",category:"Snow",
+description:"A snowstorm accompanied by thunder and lightning.",
+formation:"Strong atmospheric instability produces thunderstorm-like activity while temperatures support snowfall.",
+fact:"Thunder can sound different during a snowfall.",
+severity:"High."
+},
+
+{
+name:"Rime Ice",emoji:"🧊",category:"Snow",
+description:"A rough white ice deposit that forms on exposed surfaces.",
+formation:"Supercooled fog droplets freeze when they strike cold objects.",
+fact:"Rime ice often forms on trees and mountain structures.",
+severity:"Usually low."
+},
+
+{
+name:"Frost",emoji:"❄️",category:"Snow",
+description:"Ice crystals that form on surfaces when conditions are sufficiently cold.",
+formation:"Water vapour deposits directly as ice on cold surfaces.",
+fact:"Frost can damage sensitive plants.",
+severity:"Usually low."
+},
+
+{
+name:"Thunderstorm",emoji:"⛈️",category:"Storms",
+description:"A storm containing lightning and thunder, often with heavy rainfall.",
+formation:"Warm moist air rises, cools, and forms towering cumulonimbus clouds.",
+fact:"Lightning heats the surrounding air extremely rapidly.",
+severity:"Moderate to very high."
+},
+
+{
+name:"Supercell",emoji:"🌩️",category:"Storms",
+description:"A long-lived thunderstorm with a rotating updraft.",
+formation:"Wind changes with height and atmospheric instability help create a rotating storm structure.",
+fact:"Supercells can produce several kinds of severe weather.",
+severity:"Very high."
+},
+
+{
+name:"Squall Line",emoji:"🌩️",category:"Storms",
+description:"An organized line of thunderstorms that can stretch over a large distance.",
+formation:"Thunderstorms organize along a boundary where air masses interact.",
+fact:"Squall lines can produce widespread strong winds.",
+severity:"High."
+},
+
+{
+name:"Derecho",emoji:"💨",category:"Storms",
+description:"A widespread, long-lived windstorm associated with a fast-moving band of thunderstorms.",
+formation:"Organized thunderstorms produce extensive damaging straight-line winds.",
+fact:"Derechos can travel across large regions.",
+severity:"Very high."
+},
+
+{
+name:"Microburst",emoji:"💨",category:"Storms",
+description:"A localized, powerful downward rush of air from a thunderstorm.",
+formation:"Descending air spreads outward after reaching the ground.",
+fact:"Microbursts are important hazards in aviation.",
+severity:"Very high."
+},
+
+{
+name:"Downburst",emoji:"💨",category:"Storms",
+description:"A strong downward current of air that spreads outward when it reaches the surface.",
+formation:"Rain-cooled air and other processes cause air to descend rapidly from a storm.",
+fact:"Downbursts can produce damaging straight-line winds.",
+severity:"High."
+},
+
+{
+name:"Dry Thunderstorm",emoji:"🌩️",category:"Storms",
+description:"A thunderstorm that produces little or no rainfall reaching the ground.",
+formation:"Precipitation evaporates in dry air beneath the storm.",
+fact:"Dry thunderstorms can create wildfire risks through lightning.",
+severity:"High."
+},
+
+{
+name:"Thundershower",emoji:"⛈️",category:"Storms",
+description:"A relatively brief shower accompanied by lightning and thunder.",
+formation:"Localized atmospheric instability produces a thunderstorm.",
+fact:"Thundershowers can develop quickly.",
+severity:"Moderate."
+},
+
+{
+name:"Cumulus Cloud",emoji:"☁️",category:"Clouds",
+description:"A puffy cloud with a relatively flat base and rounded upper surface.",
+formation:"Warm air rises and water vapour condenses as it cools.",
+fact:"Small cumulus clouds often appear during fair weather.",
+severity:"None by itself."
+},
+
+{
+name:"Cumulonimbus Cloud",emoji:"⛈️",category:"Clouds",
+description:"A towering cloud associated with thunderstorms and severe weather.",
+formation:"Strong rising air currents carry moisture high into the atmosphere.",
+fact:"Some cumulonimbus clouds develop an anvil-shaped top.",
+severity:"Potentially very high."
+},
+
+{
+name:"Stratus Cloud",emoji:"☁️",category:"Clouds",
+description:"A low, flat, gray cloud layer that can cover much of the sky.",
+formation:"Moist air cools and condenses into a widespread layer.",
+fact:"Stratus clouds can produce light drizzle.",
+severity:"Usually low."
+},
+
+{
+name:"Cirrus Cloud",emoji:"🌤️",category:"Clouds",
+description:"Thin, wispy clouds found high in the atmosphere.",
+formation:"Ice crystals form at high altitudes where temperatures are very cold.",
+fact:"Cirrus clouds can sometimes indicate changing weather.",
+severity:"None by itself."
+},
+
+{
+name:"Altocumulus Cloud",emoji:"☁️",category:"Clouds",
+description:"A middle-level cloud made of patches or rounded cloud elements.",
+formation:"Moisture condenses in the middle levels of the atmosphere.",
+fact:"Some varieties appear as rows of small cloud patches.",
+severity:"Usually low."
+},
+
+{
+name:"Altostratus Cloud",emoji:"🌥️",category:"Clouds",
+description:"A widespread middle-level gray or blue-gray cloud layer.",
+formation:"Large areas of air rise and cool gradually.",
+fact:"The Sun may appear dimly through thin altostratus.",
+severity:"Usually low."
+},
+
+{
+name:"Nimbostratus Cloud",emoji:"🌧️",category:"Clouds",
+description:"A thick, widespread cloud that produces continuous precipitation.",
+formation:"Moist air rises over large areas, creating a deep cloud layer.",
+fact:"Nimbostratus clouds often bring long periods of rain or snow.",
+severity:"Varies."
+},
+
+{
+name:"Lenticular Cloud",emoji:"🛸",category:"Clouds",
+description:"A smooth, lens-shaped cloud that often forms near mountains.",
+formation:"Moist air flows over terrain and creates standing atmospheric waves.",
+fact:"Lenticular clouds are sometimes mistaken for flying saucers.",
+severity:"None by itself."
+},
+
+{
+name:"Mammatus Cloud",emoji:"☁️",category:"Clouds",
+description:"Cloud formations with rounded pouch-like structures hanging underneath.",
+formation:"Complex atmospheric processes involving sinking air and moisture create the formations.",
+fact:"They are frequently seen near strong thunderstorms.",
+severity:"Not a hazard by themselves."
+},
+
+{
+name:"Shelf Cloud",emoji:"🌩️",category:"Clouds",
+description:"A low, horizontal cloud attached to the leading edge of a storm.",
+formation:"Cool outflowing storm air pushes warm moist air upward.",
+fact:"Shelf clouds can signal an approaching thunderstorm gust front.",
+severity:"Storm-related."
+},
+
+{
+name:"Wall Cloud",emoji:"🌩️",category:"Clouds",
+description:"A localized lowering beneath a thunderstorm's rain-free base.",
+formation:"Localized changes in airflow and moisture produce a lowered cloud feature.",
+fact:"Some rotating wall clouds are associated with tornado development.",
+severity:"Potentially high."
+},
+
+{
+name:"Fog",emoji:"🌫️",category:"Atmosphere",
+description:"A cloud of tiny water droplets or ice crystals near the ground.",
+formation:"Air near the surface cools or gains moisture until it becomes saturated.",
+fact:"Fog can greatly reduce visibility.",
+severity:"Can be high for transportation."
+},
+
+{
+name:"Mist",emoji:"🌁",category:"Atmosphere",
+description:"A suspension of tiny water droplets near the ground with relatively greater visibility than fog.",
+formation:"Moist air cools or mixes with colder air near the surface.",
+fact:"Mist and fog are closely related phenomena.",
+severity:"Usually low."
+},
+
+{
+name:"Haze",emoji:"🌫️",category:"Atmosphere",
+description:"A reduction in visibility caused by tiny particles suspended in the atmosphere.",
+formation:"Dust, smoke, pollution, and other particles scatter light.",
+fact:"Haze can make distant landscapes appear faded.",
+severity:"Varies."
+},
+
+{
+name:"Smog",emoji:"🏙️",category:"Atmosphere",
+description:"Air pollution that reduces visibility and can affect human health.",
+formation:"Pollutants from human activities and atmospheric reactions accumulate in the air.",
+fact:"Some forms of smog become worse during sunny, stagnant conditions.",
+severity:"Potentially serious."
+},
+
+{
+name:"Heatwave",emoji:"🔥",category:"Extreme",
+description:"A prolonged period of unusually hot weather for a region.",
+formation:"Persistent high-pressure patterns can trap warm air over an area.",
+fact:"Heatwaves can affect ecosystems, infrastructure, and health.",
+severity:"Very high."
+},
+
+{
+name:"Cold Wave",emoji:"🥶",category:"Extreme",
+description:"A period of unusually cold temperatures.",
+formation:"Large masses of cold air move into a region.",
+fact:"Wind can make cold conditions feel more severe.",
+severity:"Very high."
+},
+
+{
+name:"Drought",emoji:"🏜️",category:"Extreme",
+description:"A prolonged period of unusually low precipitation.",
+formation:"A persistent lack of rainfall reduces available water supplies.",
+fact:"Drought can affect agriculture, rivers, and ecosystems.",
+severity:"Very high."
+},
+
+{
+name:"Tornado",emoji:"🌪️",category:"Extreme",
+description:"A violently rotating column of air extending from a storm cloud toward the ground.",
+formation:"Certain powerful thunderstorms develop rotation and can produce tornadoes.",
+fact:"Tornadoes can vary greatly in size and strength.",
+severity:"Extremely high."
+},
+
+{
+name:"Hurricane",emoji:"🌀",category:"Extreme",
+description:"A powerful tropical cyclone that forms over warm Atlantic and northeastern Pacific waters.",
+formation:"Warm ocean water, moisture, and suitable atmospheric conditions allow a tropical cyclone to develop.",
+fact:"Hurricanes can bring storm surge, wind, and flooding.",
+severity:"Extremely high."
+},
+
+{
+name:"Typhoon",emoji:"🌀",category:"Extreme",
+description:"A tropical cyclone occurring in the northwestern Pacific Ocean.",
+formation:"The same broad tropical cyclone processes that produce hurricanes.",
+fact:"Hurricane, typhoon, and cyclone can describe the same type of storm in different regions.",
+severity:"Extremely high."
+},
+
+{
+name:"Tropical Cyclone",emoji:"🌀",category:"Extreme",
+description:"An organized rotating storm system that develops over tropical or subtropical waters.",
+formation:"Warm ocean water and favorable atmospheric conditions support organized convection.",
+fact:"Tropical cyclones have different regional names.",
+severity:"Extremely high."
+},
+
+{
+name:"Dust Storm",emoji:"🌪️",category:"Wind",
+description:"A wind event that lifts large quantities of dust into the atmosphere.",
+formation:"Strong winds lift loose, dry soil and fine particles.",
+fact:"Dust storms can travel over enormous distances.",
+severity:"High."
+},
+
+{
+name:"Sandstorm",emoji:"🏜️",category:"Wind",
+description:"Strong winds that transport sand and reduce visibility.",
+formation:"Wind picks up loose sand from dry surfaces.",
+fact:"Sandstorms are common in some desert environments.",
+severity:"High."
+},
+
+{
+name:"Gale",emoji:"💨",category:"Wind",
+description:"A period of strong winds, particularly over oceans.",
+formation:"Strong atmospheric pressure differences generate fast-moving air.",
+fact:"Gales are commonly described in marine weather forecasts.",
+severity:"High."
+},
+
+{
+name:"Katabatic Wind",emoji:"💨",category:"Wind",
+description:"A wind that flows downhill under the influence of gravity.",
+formation:"Cold, dense air moves down slopes into lower terrain.",
+fact:"Katabatic winds can become very strong in polar regions.",
+severity:"Varies."
+},
+
+{
+name:"Anabatic Wind",emoji:"🌬️",category:"Wind",
+description:"A wind that flows uphill along a slope.",
+formation:"Sunlight warms mountain slopes, heating nearby air that rises.",
+fact:"Anabatic winds often occur during sunny daytime conditions.",
+severity:"Usually low."
+},
+
+{
+name:"Chinook Wind",emoji:"🌬️",category:"Wind",
+description:"A warm, dry wind that descends the eastern slopes of the Rocky Mountains.",
+formation:"Air loses moisture on the windward side and warms as it descends.",
+fact:"Chinooks can cause rapid temperature increases in western Canada.",
+severity:"Varies."
+},
+
+{
+name:"Foehn Wind",emoji:"💨",category:"Wind",
+description:"A warm, dry downslope wind found in mountainous regions.",
+formation:"Air descends after crossing mountains and warms through compression.",
+fact:"Different regions have different names for similar winds.",
+severity:"Varies."
+},
+
+{
+name:"Sea Breeze",emoji:"🌊",category:"Wind",
+description:"A wind that blows from the sea toward land.",
+formation:"Land heats faster than water during the day, creating a pressure difference.",
+fact:"Sea breezes can help cool coastal communities.",
+severity:"Usually low."
+},
+
+{
+name:"Land Breeze",emoji:"🌙",category:"Wind",
+description:"A wind that blows from land toward the sea.",
+formation:"Land cools faster than water at night, creating a pressure difference.",
+fact:"Land breezes are often strongest overnight or early morning.",
+severity:"Usually low."
+},
+
+{
+name:"Jet Stream",emoji:"🌬️",category:"Wind",
+description:"A narrow band of very fast winds high in the atmosphere.",
+formation:"Strong temperature contrasts help create powerful upper-level winds.",
+fact:"Jet streams influence the movement of weather systems.",
+severity:"Important weather influence."
+},
+
+{
+name:"Rainbow",emoji:"🌈",category:"Optical",
+description:"A colorful arc of light appearing when sunlight interacts with water droplets.",
+formation:"Light is refracted, internally reflected, and dispersed inside droplets.",
+fact:"A rainbow is actually a complete circle, although the ground often hides part of it.",
+severity:"None."
+},
+
+{
+name:"Double Rainbow",emoji:"🌈",category:"Optical",
+description:"Two rainbow arcs appearing together in the sky.",
+formation:"Light undergoes different numbers of internal reflections inside water droplets.",
+fact:"The outer rainbow has reversed color order.",
+severity:"None."
+},
+
+{
+name:"Halo",emoji:"⭕",category:"Optical",
+description:"A ring or arc of light surrounding the Sun or Moon.",
+formation:"Light is refracted through ice crystals in high clouds.",
+fact:"A 22-degree halo is a common type.",
+severity:"None."
+},
+
+{
+name:"Sun Dog",emoji:"☀️",category:"Optical",
+description:"Bright colored patches that sometimes appear on either side of the Sun.",
+formation:"Sunlight refracts through ice crystals in the atmosphere.",
+fact:"Sun dogs are also called parhelia.",
+severity:"None."
+},
+
+{
+name:"Glory",emoji:"🌈",category:"Optical",
+description:"Colored circular rings that can appear around the shadow of an observer.",
+formation:"Light interacts with tiny water droplets through complex optical processes.",
+fact:"Glories are sometimes seen from aircraft.",
+severity:"None."
+},
+
+{
+name:"Crepuscular Rays",emoji:"🌅",category:"Optical",
+description:"Visible beams of sunlight that appear to spread through clouds or gaps.",
+formation:"Clouds block sunlight while particles scatter the remaining light.",
+fact:"These rays are sometimes called sunbeams.",
+severity:"None."
+},
+
+{
+name:"Mirage",emoji:"🏜️",category:"Optical",
+description:"An optical illusion caused by light bending through layers of air with different temperatures.",
+formation:"Different air temperatures create changes in air density and refractive index.",
+fact:"A mirage can make a road appear to have water on it.",
+severity:"None."
+},
+
+{
+name:"Aurora Borealis",emoji:"🌌",category:"Atmosphere",
+description:"Colorful lights appearing in the sky near Earth's northern polar regions.",
+formation:"Charged particles interact with gases in the upper atmosphere along Earth's magnetic field.",
+fact:"Aurora colors depend partly on the gases involved and their altitude.",
+severity:"None for most observers."
+},
+
+{
+name:"Aurora Australis",emoji:"🌌",category:"Atmosphere",
+description:"The southern counterpart of the northern lights.",
+formation:"Solar particles interact with Earth's upper atmosphere near the southern polar region.",
+fact:"It can be seen from parts of Antarctica and the Southern Hemisphere.",
+severity:"None for most observers."
+},
+
+{
+name:"Meteor",emoji:"☄️",category:"Atmosphere",
+description:"A streak of light produced when a space rock or particle enters Earth's atmosphere.",
+formation:"The incoming object heats and excites surrounding air as it travels through the atmosphere.",
+fact:"Meteors are often called shooting stars.",
+severity:"Usually none."
+},
+
+{
+name:"Fire Whirl",emoji:"🔥",category:"Extreme",
+description:"A rotating column of flame and hot air associated with intense fires.",
+formation:"Strong rising heat and rotating air currents can organize flames into a vortex.",
+fact:"Fire whirls are unusual but dangerous phenomena.",
+severity:"Extremely high."
+},
+
+{
+name:"Polar Vortex",emoji:"❄️",category:"Atmosphere",
+description:"A large area of cold, low-pressure circulation around a polar region.",
+formation:"Strong temperature contrasts help maintain a rotating circulation in the upper atmosphere.",
+fact:"Changes in the polar vortex can influence winter weather patterns.",
+severity:"Indirect weather influence."
+},
+
+{
+name:"Atmospheric River",emoji:"🌧️",category:"Rain",
+description:"A long, narrow region transporting large amounts of water vapour through the atmosphere.",
+formation:"Strong atmospheric circulation concentrates moisture into a narrow corridor.",
+fact:"Atmospheric rivers can provide substantial rainfall to coastal regions.",
+severity:"Can be very high."
+},
+
+{
+name:"Waterspout",emoji:"🌊",category:"Extreme",
+description:"A rotating column of air and water droplets extending between a cloud and a body of water.",
+formation:"Some develop from thunderstorms while others form through processes involving surface convergence.",
+fact:"Not all waterspouts become tornadoes over land.",
+severity:"Potentially high."
+},
+
+{
+name:"Dust Devil",emoji:"🌪️",category:"Wind",
+description:"A small rotating column of air that lifts dust and debris from the ground.",
+formation:"Uneven surface heating causes warm air to rise and rotate under suitable conditions.",
+fact:"Dust devils are usually much weaker than tornadoes.",
+severity:"Usually low."
+},
+
+{
+name:"Whiteout",emoji:"🌨️",category:"Snow",
+description:"A condition in which snow and cloud cover make the horizon and surroundings difficult to distinguish.",
+formation:"Blowing snow, falling snow, and diffuse light remove visual contrast.",
+fact:"Whiteout conditions can make navigation very difficult.",
+severity:"High."
+},
+
+{
+name:"Graupel Shower",emoji:"🌨️",category:"Snow",
+description:"A brief period of falling soft ice pellets called graupel.",
+formation:"Supercooled cloud droplets freeze onto falling snow crystals.",
+fact:"Graupel can bounce when it lands.",
+severity:"Usually low."
+},
+
+{
+name:"Waterspout Tornado",emoji:"🌪️",category:"Extreme",
+description:"A waterspout that is associated with a tornado-producing storm.",
+formation:"Rotation within a thunderstorm extends toward the water surface.",
+fact:"Waterspouts should always be treated as potentially dangerous.",
+severity:"High."
+},
+
+{
+name:"Superfog",emoji:"🌫️",category:"Atmosphere",
+description:"An extremely dense fog event that can sharply reduce visibility.",
+formation:"Smoke or other particles combine with moisture under suitable atmospheric conditions.",
+fact:"Superfog can create serious transportation hazards.",
+severity:"Very high."
+},
+
+{
+name:"Noctilucent Clouds",emoji:"🌌",category:"Clouds",
+description:"Extremely high, thin clouds that can glow after sunset or before sunrise.",
+formation:"Tiny ice crystals form in the upper atmosphere, in the mesosphere.",
+fact:"They are among the highest clouds observed from Earth.",
+severity:"None."
+},
+
+{
+name:"Kelvin-Helmholtz Clouds",emoji:"🌊",category:"Clouds",
+description:"Clouds that form wave-like shapes resembling ocean waves.",
+formation:"Differences in wind speed between atmospheric layers create wave patterns.",
+fact:"They are named after scientists Lord Kelvin and Hermann von Helmholtz.",
+severity:"None."
+},
+
+{
+name:"Fallstreak Hole",emoji:"☁️",category:"Clouds",
+description:"A large circular or oval gap appearing in a cloud layer.",
+formation:"Ice crystals form rapidly within supercooled cloud droplets, causing precipitation to fall out.",
+fact:"These holes can resemble giant openings in the sky.",
+severity:"None."
+}
+
+];
+
+// ============================================
+// WEBSITE FUNCTIONALITY
+// ============================================
+
+let currentCategory = "All";
+let currentModal = null;
+
+let favorites = [];
+
+try {
+    favorites = JSON.parse(
+        localStorage.getItem("weatherIndexFavorites") || "[]"
+    );
+    if (!Array.isArray(favorites)) favorites = [];
+} catch {
+    favorites = [];
+}
+
+document.getElementById("totalCount").textContent = weather.length;
+
+document.getElementById("categoryCount").textContent =
+    new Set(weather.map(w => w.category)).size;
+
+function saveFavorites() {
+    localStorage.setItem(
+        "weatherIndexFavorites",
+        JSON.stringify(favorites)
+    );
+    updateStats();
+}
+
+function updateStats() {
+    document.getElementById("favoriteCount").textContent =
+        favorites.length;
+}
+
+function createCard(item, showFavorite = true) {
+    const index = weather.indexOf(item);
+    const saved = favorites.includes(item.name);
+
+    return `
+    <div class="weather-card" onclick="openModal(${index})">
+        <div class="card-emoji">${item.emoji}</div>
+        <h3>${item.name}</h3>
+        <p>${item.description}</p>
+
+        <div class="card-bottom">
+            <span class="category-tag">${item.category}</span>
+
+            ${showFavorite ? `
+            <button class="favorite ${saved ? "saved" : ""}"
+                onclick="toggleFavorite(event, ${index})"
+                title="Save favorite">
+                ${saved ? "★" : "☆"}
+            </button>` : ""}
+        </div>
+    </div>`;
+}
+
+function render() {
+    const query = document.getElementById("search").value.toLowerCase();
+    const sort = document.getElementById("sort").value;
+
+    let results = weather.filter(item => {
+        const categoryMatch =
+            currentCategory === "All" ||
+            item.category === currentCategory;
+
+        const searchMatch = [
+            item.name,
+            item.category,
+            item.description,
+            item.formation,
+            item.fact
+        ].join(" ").toLowerCase().includes(query);
+
+        return categoryMatch && searchMatch;
+    });
+
+    if (sort === "az") {
+        results.sort((a,b) => a.name.localeCompare(b.name));
+    }
+
+    if (sort === "za") {
+        results.sort((a,b) => b.name.localeCompare(a.name));
+    }
+
+    document.getElementById("resultsInfo").textContent =
+        `Displaying ${results.length} of ${weather.length} phenomena`;
+
+    document.getElementById("weatherGrid").innerHTML =
+        results.length
+        ? results.map(item => createCard(item)).join("")
+        : `<div class="empty">
+            <h3>No results found 🔍</h3>
+            <p>Try another search or category.</p>
+           </div>`;
+}
+
+function renderFavorites() {
+    const saved = weather.filter(item =>
+        favorites.includes(item.name)
+    );
+
+    document.getElementById("favoriteGrid").innerHTML =
+        saved.length
+        ? saved.map(item => createCard(item)).join("")
+        : `<div class="empty">
+            <h3>No favorites yet ⭐</h3>
+            <p>Click the star on any weather card to save it here.</p>
+           </div>`;
+}
+
+function toggleFavorite(event, index) {
+    event.stopPropagation();
+
+    const name = weather[index].name;
+
+    if (favorites.includes(name)) {
+        favorites = favorites.filter(item => item !== name);
+    } else {
+        favorites.push(name);
+    }
+
+    saveFavorites();
+    render();
+    renderFavorites();
+
+    if (currentModal === index) updateModalFavorite();
+}
+
+function updateModalFavorite() {
+    if (currentModal === null) return;
+
+    const saved = favorites.includes(weather[currentModal].name);
+
+    document.getElementById("modalFavorite").textContent =
+        saved ? "★ Remove from Favorites" : "⭐ Add to Favorites";
+}
+
+function openModal(index) {
+    const item = weather[index];
+
+    currentModal = index;
+
+    document.getElementById("modalEmoji").textContent = item.emoji;
+    document.getElementById("modalTitle").textContent = item.name;
+    document.getElementById("modalCategory").textContent = item.category;
+    document.getElementById("modalDescription").textContent = item.description;
+    document.getElementById("modalFormation").textContent = item.formation;
+    document.getElementById("modalFact").textContent = item.fact;
+    document.getElementById("modalSeverity").textContent = item.severity;
+
+    updateModalFavorite();
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+    currentModal = null;
+}
+
+document.getElementById("modalFavorite").addEventListener("click", () => {
+    if (currentModal !== null) {
+        const name = weather[currentModal].name;
+
+        if (favorites.includes(name)) {
+            favorites = favorites.filter(item => item !== name);
+        } else {
+            favorites.push(name);
+        }
+
+        saveFavorites();
+        render();
+        renderFavorites();
+        updateModalFavorite();
+    }
+});
+
+document.getElementById("modal").addEventListener("click", event => {
+    if (event.target.id === "modal") closeModal();
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeModal();
+});
+
+document.getElementById("search").addEventListener("input", render);
+document.getElementById("sort").addEventListener("change", render);
+
+document.querySelectorAll(".filter").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelector(".filter.active")
+            .classList.remove("active");
+
+        button.classList.add("active");
+        currentCategory = button.dataset.category;
+
+        render();
+    });
+});
+
+document.querySelectorAll(".nav-link").forEach(link => {
+    link.addEventListener("click", () => {
+        document.querySelectorAll(".nav-link").forEach(item =>
+            item.classList.remove("active")
+        );
+
+        link.classList.add("active");
+    });
+});
+
+updateStats();
+render();
+renderFavorites();
+
+</script>
+
+</body>
+</html>
